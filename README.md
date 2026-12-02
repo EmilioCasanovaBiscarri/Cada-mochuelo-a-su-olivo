@@ -1,5 +1,7 @@
 # Cada mochuelo a su olivo
 
+**Jugar:** https://cada-mochuelo.github.io/
+
 Juego de estimulación cognitiva para personas con Alzheimer, demencia o deterioro cognitivo leve. Hermano de «Dicho y hecho», «Garbanzo negro», «Que ni pintado» y «Capicúa».
 
 Se trata de poner cada cosa en su sitio. En cada partida salen cinco objetos al azar. De cada uno se ve el dibujo en grande y su nombre, y debajo hay **tres lugares posibles**. Solo uno es el correcto.
@@ -101,8 +103,10 @@ y abra `http://localhost:8000`.
 
 ## Publicarlo en GitHub Pages
 
+El juego se publica desde el repositorio [`cada-mochuelo/cada-mochuelo.github.io`](https://github.com/cada-mochuelo/cada-mochuelo.github.io). Como el repositorio se llama igual que la organización seguida de `.github.io`, GitHub lo sirve en la raíz: **https://cada-mochuelo.github.io/**
+
 1. Suba los cambios a GitHub (rama `main`).
-2. En el repositorio: **Settings → Pages → Build and deployment**, origen «Deploy from a branch», rama `main` y carpeta `/ (root)`.
+2. Configuración (ya hecha): **Settings → Pages → Build and deployment**, origen «Deploy from a branch», rama `main` y carpeta `/ (root)`.
 3. En uno o dos minutos estará publicado.
 
 Para que los dispositivos que ya tienen la app instalada descarguen la versión nueva, cambie `VERSION` en `sw.js`.

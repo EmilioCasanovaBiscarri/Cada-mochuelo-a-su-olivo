@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="512" height="512" role="img" aria-label="Cada mochuelo a su olivo">
+<rect width="200" height="200" fill="#f3ecd9"/>
+<g transform="translate(20 20) scale(0.8)"><g><g transform="translate(15 34) scale(1.7)"><path d="M50 18 C75 18 86 34 86 56 C86 86 70 104 50 104 C30 104 14 86 14 56 C14 34 25 18 50 18 Z" fill="#6f7f3a"/>
+<circle cx="36" cy="46" r="15" fill="#dfe5c0"/><circle cx="64" cy="46" r="15" fill="#dfe5c0"/>
+<circle cx="36" cy="47" r="9.5" fill="#f2c14e"/><circle cx="64" cy="47" r="9.5" fill="#f2c14e"/>
+<circle cx="37" cy="48" r="5" fill="#1f1a14"/><circle cx="65" cy="48" r="5" fill="#1f1a14"/>
+<path d="M45.5 58 L54.5 58 L50 67 Z" fill="#c98a2e"/>
+<circle cx="38" cy="78" r="2.6" fill="#dfe5c0"/><circle cx="50" cy="84" r="2.6" fill="#dfe5c0"/><circle cx="62" cy="78" r="2.6" fill="#dfe5c0"/>
+<circle cx="44" cy="92" r="2.2" fill="#dfe5c0"/><circle cx="56" cy="92" r="2.2" fill="#dfe5c0"/></g>
+<path d="M100 66 Q104 46 116 34" stroke="#5a4632" stroke-width="5" fill="none" stroke-linecap="round"/>
+<ellipse cx="138" cy="30" rx="24" ry="8" transform="rotate(-18 138 30)" fill="#4d5e2c"/></g></g>
+</svg>

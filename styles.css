@@ -1,0 +1,199 @@
+/* Cada mochuelo a su olivo
+   Voz: serena, adulta y amable; nada infantil; trato de usted.
+   Idea: una mesa camilla donde se va dejando cada cosa en su sitio.
+   Color: crema de fondo, verde aceituna dominante y el oro de los ojos del mochuelo como acento. */
+
+/* ===== Fuentes (locales, para jugar sin conexión) ===== */
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+/* ===== Colores ===== */
+:root {
+  color-scheme: light dark;
+  --fondo: #f3ecd9;        /* crema del logo */
+  --tarjeta: #fffaf0;
+  --texto: #2b2419;
+  --suave: #5c5446;        /* texto secundario */
+  --oliva: #5f6f30;        /* botones, aciertos */
+  --oliva-texto: #fffaf0;  /* texto sobre oliva */
+  --oro: #f2c14e;          /* foco y punto actual */
+  --linea: #d9ceb2;
+  --bien: #e3ecc4;         /* fondo del lugar acertado */
+  --no: #ece6d6;           /* fondo del lugar descartado */
+  --plato-luz: #ffffff;
+  --plato: #efe6cc;
+  --plato-borde: #e2d7b8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #1c2214;      /* verde noche */
+    --tarjeta: #262e1b;
+    --texto: #f1ead6;
+    --suave: #c9c2ad;
+    --oliva: #a9b77c;
+    --oliva-texto: #1c2214;
+    --linea: #3d4729;
+    --bien: #3a4a22;
+    --no: #2b2a22;
+    /* El plato sigue siendo claro para que los dibujos se vean igual de bien */
+    --plato-luz: #f6efdc;
+    --plato: #ddd2b4;
+    --plato-borde: #b9ad8c;
+  }
+}
+
+/* ===== Base ===== */
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 19px/1.5 "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow-x: hidden;
+}
+button { font: inherit; color: inherit; }
+img { display: block; }
+[hidden] { display: none !important; }
+
+:focus { outline: none; }
+:focus-visible { outline: 4px solid var(--oro); outline-offset: 3px; }
+/* Los títulos reciben el foco solo para guiar al lector de pantalla */
+[tabindex="-1"]:focus-visible { outline: none; }
+
+/* ===== Estructura ===== */
+.app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: max(18px, env(safe-area-inset-top)) max(4vw, 16px, env(safe-area-inset-right)) 40px max(4vw, 16px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cabecera { display: flex; align-items: center; gap: 12px; }
+.cabecera-logo { width: 48px; height: 48px; flex: none; }
+.cabecera-titulo { flex: 1; margin: 0; font-size: 22px; line-height: 1.15; }
+
+.puntos { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.puntos li { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--oliva); }
+.puntos li.hecho { background: var(--oliva); }
+.puntos li.ahora { background: var(--oro); border-color: var(--oro); }
+
+.tarjeta {
+  background: var(--tarjeta);
+  border-radius: 28px;
+  padding: 26px clamp(16px, 4vw, 34px) 30px;
+  box-shadow: 0 2px 0 var(--linea);
+}
+.pantalla {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  text-align: center;
+}
+
+/* ===== Inicio y final ===== */
+.logo-grande { width: clamp(150px, 36vw, 200px); height: auto; }
+.grande { margin: 0; font-size: clamp(34px, 6vw, 44px); line-height: 1.1; text-wrap: balance; }
+.intro { margin: 0; max-width: 30em; font-size: 21px; }
+.final-texto { margin: 0; font-size: 22px; }
+.final-nota { margin: 0; color: var(--suave); }
+
+/* ===== Objeto ===== */
+.plato {
+  width: clamp(170px, 40vw, 230px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, var(--plato-luz), var(--plato));
+  box-shadow: inset 0 -6px 0 var(--plato-borde);
+  display: grid;
+  place-items: center;
+}
+.plato .dibujo { width: 70%; height: 70%; }
+.plato .emoji { font-size: clamp(92px, 22vw, 128px); }
+
+.nombre { margin: 0; font-size: clamp(32px, 6vw, 42px); line-height: 1.1; text-wrap: balance; }
+.pregunta { margin: -8px 0 0; font-size: 22px; color: var(--suave); }
+
+/* Dibujo o emoji de respaldo */
+.dibujo { object-fit: contain; }
+.emoji { display: block; line-height: 1.1; }
+
+/* ===== Lugares ===== */
+.opciones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+.opcion {
+  min-height: 150px;
+  padding: 16px 8px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--fondo);
+  border: 3px solid var(--linea);
+  border-radius: 22px;
+  cursor: pointer;
+  transition: border-color .15s, background-color .15s, opacity .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.opcion .dibujo { width: 84px; height: 84px; flex: none; }
+.opcion .emoji { font-size: 58px; }
+.opcion-nombre { font-size: 21px; font-weight: 700; line-height: 1.2; }
+@media (hover: hover) {
+  .opcion:hover:not(:disabled) { border-color: var(--oliva); }
+}
+.opcion:disabled { cursor: default; }
+.opcion.bien { background: var(--bien); border-color: var(--oliva); }
+.opcion.no { background: var(--no); opacity: .55; }
+.opcion.no .opcion-nombre::after { content: " · aquí no"; font-weight: 400; }
+
+/* ===== Mensaje y botón ===== */
+.mensaje { min-height: 2.6em; margin: 0; font-size: 22px; font-weight: 700; text-wrap: balance; }
+.mensaje.bien { color: var(--oliva); }
+
+.boton {
+  min-height: 64px;
+  padding: 16px 44px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--oliva);
+  color: var(--oliva-texto);
+  font-size: 24px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ===== Animaciones suaves ===== */
+.aparece { animation: aparece .45s ease-out; }
+@keyframes aparece { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+.tiembla { animation: tiembla .35s; }
+@keyframes tiembla { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) {
+  .aparece, .tiembla { animation: none; }
+  .opcion { transition: none; }
+}
+
+/* ===== Móvil: lugares uno debajo de otro, dibujo a la izquierda ===== */
+@media (max-width: 600px) {
+  .opciones { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .opcion {
+    min-height: 84px;
+    padding: 10px 18px 10px 12px;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 16px;
+    text-align: left;
+  }
+  .opcion .dibujo { width: 64px; height: 64px; }
+  .opcion .emoji { font-size: 46px; }
+  .cabecera-titulo { font-size: 19px; }
+}

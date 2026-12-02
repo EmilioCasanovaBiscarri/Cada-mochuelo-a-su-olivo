@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cada mochuelo a su olivo</title>
+  <meta name="description" content="Juego sencillo para poner cada cosa en su sitio, a su ritmo. Pensado para personas con Alzheimer o demencia.">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#6f7f3a">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mochuelo">
+  <link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/atkinson-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="cabecera">
+      <img class="cabecera-logo" src="icons/logo-redondeado.svg" alt="" width="48" height="48">
+      <h1 class="cabecera-titulo">Cada mochuelo a su olivo</h1>
+      <ol class="puntos" id="puntos" hidden></ol>
+    </header>
+
+    <main class="tarjeta">
+      <!-- Inicio -->
+      <section class="pantalla" id="pantalla-inicio" aria-labelledby="titulo-inicio">
+        <img class="logo-grande" src="icons/logo-redondeado.svg" alt="" width="200" height="200">
+        <h2 class="grande" id="titulo-inicio" tabindex="-1">Cada cosa en su sitio</h2>
+        <p class="intro">Le enseñaremos cinco objetos, uno detrás de otro. Toque el lugar donde va cada uno. Sin prisa: puede pensarlo el tiempo que quiera.</p>
+        <button type="button" class="boton" id="btn-empezar">Empezar</button>
+      </section>
+
+      <!-- Un objeto -->
+      <section class="pantalla" id="pantalla-juego" aria-labelledby="nombre-objeto" hidden>
+        <div class="plato" id="plato" aria-hidden="true"></div>
+        <h2 class="nombre" id="nombre-objeto" tabindex="-1"></h2>
+        <p class="pregunta" id="pregunta"></p>
+        <div class="opciones" id="opciones" role="group" aria-labelledby="pregunta"></div>
+        <p class="mensaje" id="mensaje" aria-live="polite"></p>
+        <button type="button" class="boton" id="btn-siguiente" hidden>Siguiente</button>
+      </section>
+
+      <!-- Final -->
+      <section class="pantalla" id="pantalla-final" aria-labelledby="titulo-final" hidden>
+        <img class="logo-grande aparece" src="icons/logo-redondeado.svg" alt="" width="200" height="200">
+        <h2 class="grande" id="titulo-final" tabindex="-1">¡Enhorabuena!</h2>
+        <p class="final-texto">Ha puesto las cinco cosas en su sitio.</p>
+        <p class="final-nota" id="a-la-primera"></p>
+        <button type="button" class="boton" id="btn-otra">Jugar otra vez</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="partida.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

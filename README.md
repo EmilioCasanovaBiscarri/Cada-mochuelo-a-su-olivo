@@ -28,10 +28,11 @@ app.js                   Funcionamiento de la pantalla: tocar, aciertos, fallos,
 img/objetos/<clave>.svg  Un dibujo por objeto
 img/lugares/<clave>.svg  Un dibujo por lugar
 fonts/                   Atkinson Hyperlegible (licencia SIL OFL, incluida)
-icons/                   Logo, favicons e iconos de la app (ver icons/LEEME.md)
+icons/                   Logo, favicons, iconos de la app (ver icons/LEEME.md) y og-image.png (vista previa al compartir)
 manifest.webmanifest     Datos de la app instalable
 sw.js                    Service worker: lo guarda todo para jugar sin conexión
 herramientas/comprobar.js  Revisa data.js y reparte miles de partidas para comprobar las reglas
+herramientas/og-image.html Plantilla de icons/og-image.png (instrucciones dentro)
 ```
 
 ## Añadir objetos y lugares

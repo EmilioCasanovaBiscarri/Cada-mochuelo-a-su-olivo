@@ -1,7 +1,7 @@
 /* Service worker de Cada mochuelo a su olivo.
    Cambie VERSION en cada cambio para que todos los dispositivos reciban la versión nueva.
    Los dibujos de data.js se añaden solos a la lista: no hace falta apuntarlos aquí. */
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = 'mochuelo-' + VERSION;
 
 importScripts('data.js');
